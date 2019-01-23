@@ -224,3 +224,65 @@ _success_
        }
    }
 ```
+### 8、获得已添加的项目信息
+* URL: http://localhost:8080/getAddedProject
+* method: GET
+* request  
+```
+   {
+      "ProjectName":"1"
+   }
+```
+* response  
+_success_
+```
+   {
+       "code": 2000,
+       "msg": "OK",
+       "data": {
+         "projectName": "这是返回的项目名称",
+         "districtName": "这是返回的区域名称",
+         "districtRemark": "这是返回的区域备注",
+         "projectPicture": "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57"
+       }
+   }
+```
+_fail_
+```
+   {
+       "code": 1,
+       "msg": "获取项目信息失败",
+       "data": {}
+   }
+```
+### 9、获得已添加的区域信息
+* URL: http://localhost:8080/DistrictDetail
+* method: GET
+* request  
+```
+   {
+      "ID":"1"
+   }
+```
+* response  
+_success_
+```
+   {
+       "code": 2000,
+       "msg": "OK",
+       "data": {
+         "addDistrictId": "201",
+         "addDistrictName": "这是个返回的区域名",
+         "addDistrictRemark": "这是返回的区域备注",
+         "addDistrictPicture": "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57"
+       }
+   }
+```
+_fail_
+```
+   {
+       "code": 1,
+       "msg": "获取区域信息失败",
+       "data": {}
+   }
+```
