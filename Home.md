@@ -108,13 +108,27 @@ _fail_
    {
       "nodeId": "001",
       "nodeName": "我是个结点",
+      "X": 253,
+      "Y": 325,
       "nodeUpdateFrequency": 50,
       "sensorDetail": [{
           "sensorName": "温度传感器"，
-          "maxValue": 100,
-          "minValue": 0,
-          "switch": "on"
-      }]这是个数组
+          "type": "digital",
+          "selected": false,
+          "id": 1,
+          "status": {
+              "min": 20,
+              "max": 67
+          },
+          "value": 30
+      },{
+          "sensorName": "倾斜开关传感器"，
+          "type": "switch",
+          "selected": false,
+          "id": 2,
+          "status": 0,
+          "value": 0
+      }] // 这是个数组,digital的status是个对象，switch是数值
    }
 ```
 * response  
@@ -141,6 +155,10 @@ _fail_
 ```
    {
       "nodeId": "101",
+      "nodeName": "我是个摄像头结点",
+      "X": 273,
+      "Y": 345,
+      "nodeUpdateFrequency": 50,
       "localIP": "11.11.11.11"
    }
 ```
@@ -177,16 +195,32 @@ _success_
       "code": 2000,
       "msg": "OK",
       "data": {
-        "nodeId": "001",
-        "nodeName": "我是个结点",
-        "nodeType": "传感器结点",
-        "nodeUpdateFrequency": 50,
-        "sensorDetail": [{
-            "sensorName": "温度传感器"，
-            "maxValue": 100,
-            "minValue": 0,
-            "switch": "on"
-        }]这是个数组
+        "nodeId": 1,
+        "nodeName": "这里的结点",
+        "X": 100,
+        "Y": 300,
+        "nodeUpdateFrequency": 100,
+        "sensorDetail": [
+          {
+             "sensorName": "烟雾传感器",
+             "type": "digital",
+             "selected": false,
+             "id": 29,
+             "status": {
+               "min": 10,
+               "max": 100
+             },
+             "value": 67
+          },
+          {
+             "sensorName": "水银开关传感器",
+             "type": "switch",
+             "selected": false,
+             "id": 29,
+             "status": 1,
+             "value": 1
+          }
+        ]
       }
    }
 ```
@@ -194,7 +228,7 @@ _fail_
 ```
    {
       "code": 1,
-      "msg": "fail",
+      "msg": "获取节点信息失败",
       "data": {}
    }
 ```
@@ -205,6 +239,7 @@ _fail_
 ```
    {
       "addDistrictId": "201",
+      "addDistrictProjectName": "项目名称"
       "addDistrictName": "电子楼503",
       "addDistrictRemark": "在电子楼五楼",
       "addDistrictPicture": ""(添加的区域的图片)
@@ -216,12 +251,7 @@ _success_
    {
       "code": 2000,
        "msg": "success",
-       "data": {
-           "addDistrictId": "201",
-           "addDistrictName": "电子楼503",
-           "addDistrictRemark": "在电子楼五楼",
-           "addDistrictPicture": ""(添加的区域的图片)
-       }
+       "data": {}
    }
 ```
 ### 8、获得已添加的项目信息
@@ -240,10 +270,83 @@ _success_
        "code": 2000,
        "msg": "OK",
        "data": {
-         "projectName": "这是返回的项目名称",
-         "districtName": "这是返回的区域名称",
-         "districtRemark": "这是返回的区域备注",
-         "projectPicture": "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57"
+          "projectName": "这是返回的项目名称",
+          "districtName": "这是返回的区域名称",
+          "districtRemark": "这是返回的区域备注",
+          "projectPicture": 
+  "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57",
+          "AddedNodeList": [
+             {
+                "nodeId": 1,
+                "nodeName": "这里的结点",
+                "X": 100,
+                "Y": 300,
+                "nodeUpdateFrequency": 100,
+                "sensorDetail": [
+                   {
+                       "sensorName": "烟雾传感器",
+                       "type": "digital",
+                       "selected": false,
+                       "id": 29,
+                       "status": {
+                          "min": 10,
+                          "max": 45
+                       },
+                       "value": 1
+                   },
+                   {
+                       "sensorName": "水银开关传感器",
+                       "type": "switch",
+                       "selected": false,
+                       "id": 29,
+                       "status": 1,
+                       "value": 1
+                   }
+                ]
+             },
+             {
+                "nodeId": 2,
+                "nodeName": "结点2",
+                "X": 400,
+                "Y": 200,
+                "nodeUpdateFrequency": 100,
+                "sensorDetail": [
+                   {
+                       "sensorName": "烟雾传感器",
+                       "type": "digital",
+                       "selected": false,
+                       "id": 29,
+                       "status": {
+                          "min": 34,
+                          "max": 76
+                       },
+                       "value": 1
+                   },
+                   {
+                       "sensorName": "水银开关传感器",
+                       "type": "switch",
+                       "selected": false,
+                       "id": 29,
+                       "status": 1,
+                       "value": 1
+                    }
+                ]
+             }
+          ],
+          "AddedDsitrictList": [
+             {
+                "addDistrictId": "D1",
+                "addDistrictName": "303室",
+                "addDistrictRemark": "电子楼303室",
+                "addDistrictPicture": "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57"
+             },
+             {
+                "addDistrictId": "D2",
+                "addDistrictName": "304室",
+                "addDistrictRemark": "电子楼304室",
+                "addDistrictPicture": "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57"
+             }
+          ]
        }
    }
 ```
@@ -261,7 +364,7 @@ _fail_
 * request  
 ```
    {
-      "ID":"1"
+      "districtId":"1"
    }
 ```
 * response  
@@ -271,10 +374,64 @@ _success_
        "code": 2000,
        "msg": "OK",
        "data": {
-         "addDistrictId": "201",
-         "addDistrictName": "这是个返回的区域名",
-         "addDistrictRemark": "这是返回的区域备注",
-         "addDistrictPicture": "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57"
+          "AddedDistrictName": "101单元",
+          "AddedDistrictProjectName": "电子楼",
+          "AddedDistrictRemark": "这是101单元监控区域",
+          "AddedDistrictPicture": "https://i04picsos.sogoucdn.com/56f6e06e1bb89d57",
+          "AddedNodeList": [
+             {
+                "nodeId": "101",
+                "nodeName": "第一节点",
+                "X": 240,
+                "Y": 370,
+                "nodeUpdateFrequency": 20,
+                "sensorDetail": [
+                   {
+                      "sensorName": "水银开关传感器",
+                      "type": "switch",
+                      "id": 3,
+                      "status": 1,
+                      "value": 1
+                   },
+                   {
+                       "sensorName": "温度传感器",
+                       "type": "digital",
+                       "id": 4,
+                       "status": {
+                          "min": 20,
+                          "max": 100
+                       },
+                       "value": 1
+                    }
+                 ]
+             },
+             {
+                "nodeId": "102",
+                "nodeName": "第二节点",
+                "X": 120,
+                "Y": 421,
+                "nodeUpdateFrequency": 20,
+                "sensorDetail": [
+                   {
+                      "sensorName": "水银开关传感器",
+                      "type": "switch",
+                      "id": 3,
+                      "status": 1,
+                      "value": 1
+                   },
+                   {
+                      "sensorName": "温度传感器",
+                      "type": "digital",
+                      "id": 4,
+                      "status": {
+                         "min": 20,
+                         "max": 100
+                      },
+                      "value": 1
+                   }
+                ]
+             }
+          ]
        }
    }
 ```
