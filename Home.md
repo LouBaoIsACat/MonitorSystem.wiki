@@ -75,7 +75,7 @@ _fail_
       "projectLocation": "E:/chuangke/project1",
       "districtName": "电子信息实验楼",
       "districtRemark": "这里是监测区域的备注",
-      "monitorPicture": ""(发送图片是啥)
+      "monitorPicture": ""(FormData)
    }
 ```
 * response  
@@ -84,12 +84,7 @@ _success_
    {
       "code": 2000,
       "msg": "创建项目成功",
-      "data": {
-          "projectName": "项目一",
-          "districtName": "电子信息实验楼",
-          "districtRemark": "这里是监测区域的备注",
-          "projectPicture": ""(返回图片)
-      }
+      "data": {}
    }
 ```
 _fail_
@@ -250,8 +245,16 @@ _success_
 ```
    {
       "code": 2000,
-       "msg": "success",
+       "msg": "添加区域成功",
        "data": {}
+   }
+```
+_fail_
+```
+   {
+      "code": 1,
+      "msg": "添加区域失败",
+      "data": {}
    }
 ```
 ### 8、获得已添加的项目信息
@@ -443,7 +446,7 @@ _fail_
        "data": {}
    }
 ```
-### 10、删除已添加的节点
+### 10、删除项目已添加的节点
 * URL: http://localhost:8080/DeleteNode
 * method: POST
 * request  
@@ -457,7 +460,34 @@ _success_
 ```
    {
       "code": 2000,
-      "msg": "OK",
+      "msg": "删除节点成功",
+      "data": {}
+   }
+```
+_fail_
+```
+   {
+      "code": 1,
+      "msg": "删除节点失败",
+      "data": {}
+   }
+```
+### 11、删除区域已添加的节点
+* URL: http://localhost:8080/DeleteDistrictAddedNode
+* method: POST
+* request  
+```
+   {  
+      "nodeId": "01",
+      "districtId": "101"
+   }
+```
+*response
+_success_
+```
+   {
+      "code": 2000,
+      "msg": "删除节点成功",
       "data": {}
    }
 ```
