@@ -359,7 +359,7 @@ _fail_
    }
 ```
 ### 9、获得已添加的区域信息
-* URL: http://localhost:8080/DistrictDetail
+* URL: http://localhost:8080/GetDistrictDetail
 * method: GET
 * request  
 ```
@@ -441,5 +441,31 @@ _fail_
        "code": 1,
        "msg": "获取区域信息失败",
        "data": {}
+   }
+```
+### 10、删除已添加的节点
+* URL: http://localhost:8080/DeleteNode
+* method: POST
+* request  
+```
+   {  
+      "nodeId": "01"
+   }
+```
+*response
+_success_
+```
+   {
+      "code": 2000,
+      "msg": "OK",
+      "data": {}
+   }
+```
+_fail_
+```
+   {
+      "code": 1,
+      "msg": "删除节点失败",
+      "data": {}
    }
 ```
